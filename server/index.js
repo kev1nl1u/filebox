@@ -4,7 +4,7 @@ import path from 'node:path'
 import fs from 'node:fs'
 import { config } from './config.js'
 import { HttpError, sendJson, readJson, userPath, validName, assertRealInsideRoot } from './util.js'
-import { identify, checkApiRequest, clientIp } from './auth.js'
+import { identify, checkApiRequest, clientIp, loginUrl } from './auth.js'
 import * as fsops from './fsops.js'
 import { moveItems, copyItems, deleteItems } from './ops.js'
 import { trashPaths, listTrash, restore, purge, purgeExpired } from './trash.js'
@@ -226,7 +226,7 @@ async function handle(req, res) {
       if (!serveStatic(req, res, pathname)) throw new HttpError(404, 'not_found', 'Non trovato.')
       return
     }
-    const user = identify(req)
+    const user = await identify(req)
     if (!isApi) {
       if ((req.method !== 'GET' && req.method !== 'HEAD') || !serveStatic(req, res, pathname)) {
         throw new HttpError(404, 'not_found', 'Non trovato.')
@@ -241,6 +241,12 @@ async function handle(req, res) {
     const out = await found.fn({ req, res, q: url.searchParams, params: found.params, user, ip: clientIp(req) })
     if (out !== undefined && !res.headersSent) sendJson(res, 200, out)
   } catch (err) {
+    const login = err instanceof HttpError && err.code === 'no_identity' && !isApi
+      && (req.method === 'GET' || req.method === 'HEAD') && loginUrl(req)
+    if (login && !res.headersSent) {
+      res.writeHead(302, { Location: login, 'Cache-Control': 'no-store' })
+      return res.end()
+    }
     sendError(res, err, isApi)
   }
 }

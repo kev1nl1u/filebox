@@ -12,7 +12,17 @@ export const config = {
   publicOrigin: env.FILEBOX_ORIGIN || 'https://files.lkev.in',
   // Same allowlist oauth2-proxy uses, so there is one place to add or remove people.
   emailsFile: env.FILEBOX_EMAILS_FILE || path.join(home, 'music-stack/oauth2-proxy/authenticated-emails.txt'),
-  logoutUrl: 'https://auth.lkev.in/oauth2/sign_out?rd=' + encodeURIComponent('https://files.lkev.in/'),
+  // 'oauth2-proxy' (identity headers set by Caddy forward_auth), 'oauth2-remote'
+  // (no proxy in front: Filebox itself asks a remote oauth2-proxy, e.g. auth.lkev.in,
+  // forwarding the browser's .lkev.in SSO cookie) or 'cf-access' (Cloudflare Access JWT).
+  auth: env.FILEBOX_AUTH || 'oauth2-proxy',
+  oauth2Url: (env.FILEBOX_OAUTH2_URL || 'https://auth.lkev.in').replace(/\/$/, ''),
+  cfTeamDomain: env.FILEBOX_CF_TEAM_DOMAIN || '', // e.g. myteam.cloudflareaccess.com
+  cfAud: env.FILEBOX_CF_AUD || '', // Application Audience (AUD) tag of the Access app
+  logoutUrl: env.FILEBOX_LOGOUT_URL || ((env.FILEBOX_AUTH === 'cf-access')
+    ? '/cdn-cgi/access/logout'
+    : (env.FILEBOX_OAUTH2_URL || 'https://auth.lkev.in').replace(/\/$/, '') + '/oauth2/sign_out?rd='
+      + encodeURIComponent((env.FILEBOX_ORIGIN || 'https://files.lkev.in') + '/')),
   root: path.resolve(env.FILEBOX_ROOT || '/'),
   home,
   dataDir: env.FILEBOX_DATA || path.join(home, '.local/share/filebox'),

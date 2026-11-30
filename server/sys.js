@@ -135,13 +135,89 @@ function parseDisk(text, disks) {
   return { rd, wr, busyMs }
 }
 
+// ---------- sensors ----------
+// hwmon chips (coretemp, k10temp, acpitz, nvme, drivetemp, GPUs...): temperatures in
+// millidegrees, fans in RPM. Paths are found once; values are read every sample.
+const CPU_CHIPS = ['coretemp', 'k10temp', 'zenpower', 'cpu_thermal', 'soc_thermal']
+let sensorMap = { at: 0, list: [] }
+async function sensorPaths() {
+  if (Date.now() - sensorMap.at < 10 * 60 * 1000) return sensorMap.list
+  const base = '/sys/class/hwmon'
+  const list = []
+  for (const d of await fs.readdir(base).catch(() => [])) {
+    const dir = `${base}/${d}`
+    const chip = ((await tryRead(`${dir}/name`)) || d).trim()
+    for (const f of await fs.readdir(dir).catch(() => [])) {
+      const m = /^(temp|fan)(\d+)_input$/.exec(f)
+      if (!m) continue
+      const label = ((await tryRead(`${dir}/${m[1]}${m[2]}_label`)) || '').trim()
+      const crit = Number(await tryRead(`${dir}/${m[1]}${m[2]}_crit`)) || null
+      const max = Number(await tryRead(`${dir}/${m[1]}${m[2]}_max`)) || null
+      list.push({ kind: m[1], chip, label: label || `${m[1]}${m[2]}`, path: `${dir}/${f}`, crit, max })
+    }
+  }
+  sensorMap = { at: Date.now(), list }
+  return list
+}
+
+async function readSensors() {
+  const temps = []
+  const fans = []
+  for (const sn of await sensorPaths()) {
+    const raw = Number(await tryRead(sn.path))
+    if (!Number.isFinite(raw)) continue
+    if (sn.kind === 'temp') {
+      if (raw <= -40000 || raw >= 150000) continue
+      temps.push({ chip: sn.chip, label: sn.label, c: round1(raw / 1000),
+        high: sn.max ? round1(sn.max / 1000) : null, crit: sn.crit ? round1(sn.crit / 1000) : null })
+    } else fans.push({ chip: sn.chip, label: sn.label, rpm: raw })
+  }
+  // The CPU temperature: the package sensor, else the hottest core, else the x86_pkg_temp zone.
+  const cpuTemps = temps.filter((t) => CPU_CHIPS.includes(t.chip))
+  let cpu = cpuTemps.find((t) => /package|tctl|tdie/i.test(t.label))?.c
+    ?? (cpuTemps.length ? Math.max(...cpuTemps.map((t) => t.c)) : null)
+  if (cpu === null) {
+    for (const z of await fs.readdir('/sys/class/thermal').catch(() => [])) {
+      if (!z.startsWith('thermal_zone')) continue
+      if (((await tryRead(`/sys/class/thermal/${z}/type`)) || '').trim() !== 'x86_pkg_temp') continue
+      const v = Number(await tryRead(`/sys/class/thermal/${z}/temp`))
+      if (Number.isFinite(v)) cpu = round1(v / 1000)
+    }
+  }
+  return { cpu, temps, fans }
+}
+
+async function cpuFreq() {
+  const out = []
+  for (let i = 0; i < CORES; i++) {
+    const v = Number(await tryRead(`/sys/devices/system/cpu/cpu${i}/cpufreq/scaling_cur_freq`))
+    if (Number.isFinite(v) && v > 0) out.push(Math.round(v / 1000))
+  }
+  return out // MHz per core, empty when cpufreq is not exposed
+}
+
+async function powerSupplies() {
+  const out = []
+  for (const n of await fs.readdir('/sys/class/power_supply').catch(() => [])) {
+    const dir = `/sys/class/power_supply/${n}`
+    const type = ((await tryRead(`${dir}/type`)) || '').trim()
+    if (type === 'Battery') {
+      out.push({ name: n, type, capacity: Number(await tryRead(`${dir}/capacity`)) || null,
+        status: ((await tryRead(`${dir}/status`)) || '').trim() })
+    } else if (type === 'Mains') {
+      out.push({ name: n, type, online: ((await tryRead(`${dir}/online`)) || '').trim() === '1' })
+    }
+  }
+  return out
+}
+
 const psi = (text) => {
   const m = /^some avg10=([\d.]+)/m.exec(text || '')
   return m ? Number(m[1]) : null
 }
 
 // ---------- sampler ----------
-const ring = { t: [], cpu: [], mem: [], rx: [], tx: [], rd: [], wr: [] }
+const ring = { t: [], cpu: [], mem: [], rx: [], tx: [], rd: [], wr: [], temp: [] }
 let prev = null
 let latest = null
 let btime = 0
@@ -152,6 +228,9 @@ async function sample() {
     fs.readFile('/proc/stat', 'utf8'), fs.readFile('/proc/meminfo', 'utf8'), tryRead('/proc/net/dev'),
     tryRead('/proc/diskstats'), fs.readFile('/proc/loadavg', 'utf8'), fs.readFile('/proc/uptime', 'utf8'),
     tryRead('/proc/pressure/cpu'), tryRead('/proc/pressure/memory'), tryRead('/proc/pressure/io'),
+  ])
+  const [sensors, freq, power] = await Promise.all([
+    readSensors().catch(() => ({ cpu: null, temps: [], fans: [] })), cpuFreq().catch(() => []), powerSupplies().catch(() => []),
   ])
   const raw = { at: Date.now(), cpu: parseStat(stat), net: parseNet(netdev || '', nics), disk: parseDisk(diskstats || '', disks) }
   btime = raw.cpu.btime || btime
@@ -178,8 +257,11 @@ async function sample() {
       },
       psi: { cpu: psi(pCpu), mem: psi(pMem), io: psi(pIo) },
       uptime: Math.round(Number(uptime.split(' ')[0]) * 1000),
+      sensors,
+      freq,
+      power,
     }
-    const row = [latest.t, latest.cpu.busy, latest.mem.used, latest.net.rx, latest.net.tx, latest.disk.rd, latest.disk.wr]
+    const row = [latest.t, latest.cpu.busy, latest.mem.used, latest.net.rx, latest.net.tx, latest.disk.rd, latest.disk.wr, sensors.cpu]
     Object.keys(ring).forEach((k, i) => {
       ring[k].push(row[i])
       if (ring[k].length > KEEP) ring[k].shift()
@@ -214,13 +296,42 @@ let host = null
 async function hostInfo() {
   if (host) return host
   const osr = await tryRead('/etc/os-release')
+  const dmi = async (k) => {
+    const v = ((await tryRead(`/sys/class/dmi/id/${k}`)) || '').trim()
+    return /^(to be filled|default string|system product name|system manufacturer|not specified|none|o\.e\.m\.?)$/i.test(v) ? '' : v
+  }
+  const khz = async (f) => Number(await tryRead(`/sys/devices/system/cpu/cpu0/cpufreq/${f}`)) || null
+  const disks = []
+  for (const d of (await hardware()).disks) {
+    const b = `/sys/block/${d}`
+    const sectors = Number(await tryRead(`${b}/size`)) || 0
+    if (!sectors) continue // empty card readers and the like
+    const tr = (await fs.readlink(b).catch(() => '')) || ''
+    disks.push({
+      name: d,
+      model: ((await tryRead(`${b}/device/model`)) || '').trim(),
+      size: sectors * 512,
+      ssd: ((await tryRead(`${b}/queue/rotational`)) || '').trim() === '0',
+      bus: /\/nvme/.test(tr) ? 'NVMe' : /\/usb/.test(tr) ? 'USB' : /\/ata\d/.test(tr) ? 'SATA' : /mmc/.test(d) ? 'MMC' : '',
+    })
+  }
   host = {
     name: os.hostname(),
     os: /^PRETTY_NAME="?([^"\n]*)"?/m.exec(osr || '')?.[1] || os.type(),
     kernel: os.release(),
     arch: os.arch(),
-    cpu: os.cpus()[0]?.model || '',
+    cpu: (os.cpus()[0]?.model || '').replace(/\s+/g, ' ').trim(),
     cores: CORES,
+    threadsPerCore: Number(((await tryRead('/sys/devices/system/cpu/cpu0/topology/thread_siblings_list')) || '0')
+      .split(',').reduce((n, r) => { const [a, b] = r.split('-').map(Number); return n + (Number.isFinite(b) ? b - a + 1 : 1) }, 0)) || 1,
+    freqMax: (await khz('cpuinfo_max_freq')) ? Math.round((await khz('cpuinfo_max_freq')) / 1000) : null,
+    freqMin: (await khz('cpuinfo_min_freq')) ? Math.round((await khz('cpuinfo_min_freq')) / 1000) : null,
+    governor: ((await tryRead('/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor')) || '').trim(),
+    vendor: await dmi('sys_vendor'),
+    product: await dmi('product_name'),
+    board: [await dmi('board_vendor'), await dmi('board_name')].filter(Boolean).join(' '),
+    bios: [await dmi('bios_vendor'), await dmi('bios_version'), await dmi('bios_date')].filter(Boolean).join(' '),
+    disks,
   }
   return host
 }

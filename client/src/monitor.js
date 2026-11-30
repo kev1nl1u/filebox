@@ -20,6 +20,16 @@ const GROUP_SORT = { mem: 'RAM', cpu: 'CPU', io: 'Disco', pids: 'Processi', name
 const PROC_SORT = { mem: 'RAM', cpu: 'CPU', start: 'Più recenti', pid: 'PID', name: 'Nome' }
 const collator = new Intl.Collator('it', { numeric: true, sensitivity: 'base' })
 const WINDOW = 60 * 60 * 1000
+const HKEYS = ['t', 'cpu', 'mem', 'rx', 'tx', 'rd', 'wr', 'temp']
+const deg = (c) => (c === null || c === undefined ? '' : `${c.toLocaleString('it-IT', { maximumFractionDigits: 0 })} °C`)
+const mhz = (m) => (m >= 1000 ? `${(m / 1000).toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 2 })} GHz` : `${m} MHz`)
+const SENSOR_CHIP = { coretemp: 'CPU', k10temp: 'CPU', zenpower: 'CPU', acpitz: 'Scheda madre (ACPI)', nvme: 'SSD NVMe', drivetemp: 'Disco',
+  radeon: 'Scheda video', amdgpu: 'Scheda video', nouveau: 'Scheda video', pch_skylake: 'Chipset', iwlwifi_1: 'Wi‑Fi' }
+function sensorName(t) {
+  const chip = SENSOR_CHIP[t.chip] || t.chip
+  const label = t.label.replace(/^Package id \d+$/, 'pacchetto').replace(/^Core (\d+)$/, (_, n) => `core ${Number(n) + 1}`)
+  return /^(temp|fan)\d+$/.test(t.label) ? `${chip} ${t.label.replace(/\D+/, '#')}` : `${chip}, ${label}`
+}
 
 const sick = (g) => g.failed || g.container?.health === 'unhealthy' || ['restarting', 'dead'].includes(g.container?.state)
 const stopped = (g) => g.kind === 'container' && g.container?.state && g.container.state !== 'running'
@@ -31,7 +41,7 @@ const setText = (el, text) => {
 export function mountServer(pane, route) {
   const v = {
     loaded: false, error: null, host: null, now: null, boot: 0, fs: [], net: null, alerts: [],
-    hist: { t: [], cpu: [], mem: [], rx: [], tx: [], rd: [], wr: [], now: 0 },
+    hist: { t: [], cpu: [], mem: [], rx: [], tx: [], rd: [], wr: [], temp: [], now: 0 },
     groups: null, dockerNote: null, names: new Map(), procs: null, kernel: 0, self: 0,
   }
   const ui = { tab: null, mode: 'groups', sort: { groups: 'mem', procs: 'mem' }, filter: '', only: null, paused: false, holdUntil: 0, sheet: 0 }
@@ -142,15 +152,16 @@ export function mountServer(pane, route) {
     if (d.now) v.now = d.now
     const H = v.hist
     if (d.history) {
-      for (const k of ['t', 'cpu', 'mem', 'rx', 'tx', 'rd', 'wr']) {
-        if (!lastT) H[k] = d.history[k].slice()
-        else H[k].push(...d.history[k])
+      for (const k of HKEYS) {
+        const src = d.history[k] || d.history.t.map(() => null)
+        if (!lastT) H[k] = src.slice()
+        else H[k].push(...src)
       }
     }
     H.now = v.now?.t || Date.now()
     let cut = 0
     while (cut < H.t.length && H.t[cut] < H.now - WINDOW - 60_000) cut++
-    if (cut) for (const k of ['t', 'cpu', 'mem', 'rx', 'tx', 'rd', 'wr']) H[k].splice(0, cut)
+    if (cut) for (const k of HKEYS) H[k].splice(0, cut)
     lastT = H.t.at(-1) || lastT
     if (d.groups) {
       v.groups = d.groups.list
@@ -231,6 +242,15 @@ export function mountServer(pane, route) {
   const at = (key, i) => (i === null ? null : v.hist[key][i])
   const procList = () => v.procs && [...v.procs, ...[...ending.values()].filter((e) => e.goneAt).map((e) => e.proc)]
 
+  function cpuText(hst) {
+    const tpc = hst.threadsPerCore || 1
+    const phys = Math.round(hst.cores / tpc)
+    return `${hst.cpu || 'CPU'}, ${tpc > 1 ? `${phys} core, ${hst.cores} thread` : `${hst.cores} core`}`
+  }
+  function diskText(x) {
+    return [x.model || x.name, size(x.size), x.ssd ? 'SSD' : 'disco rotante', x.bus].filter(Boolean).join(', ')
+  }
+
   function kindLabel(g) {
     if (g.kind === 'session' || g.kind === 'scope') return g.where
     return KIND_LABEL[g.kind] || g.kind
@@ -269,6 +289,16 @@ export function mountServer(pane, route) {
     scale: (peak) => ceilBytes(peak, 1024 * 1024), tick: (top) => `${sizeShort(top)}/s`,
     value: (i) => (v.now ? pair('scritti', rate(i === null ? v.now.disk.wr : at('wr', i)), 'letti', rate(i === null ? v.now.disk.rd : at('rd', i))) : ''),
     describe: describeLine('wr', rate, 'Disco, dati scritti'), ...o,
+  })
+
+  const cpuHot = () => v.now?.sensors?.temps.find((t) => ['coretemp', 'k10temp', 'zenpower'].includes(t.chip) && t.high)?.high ?? 85
+  const hasTemp = () => v.now?.sensors?.cpu !== null && v.now?.sensors?.cpu !== undefined
+  const tempChart = (o = {}) => new TimeChart({
+    label: 'Temperatura CPU', ic: 'pulse', series: [{ key: 'temp', side: 'up' }],
+    scale: (peak) => Math.max(100, Math.ceil(peak / 10) * 10), tick: (top) => `${top} °C`,
+    hot: cpuHot, hotLabel: (x) => `alta ${deg(x)}`,
+    value: (i) => (hasTemp() ? deg(i === null ? v.now.sensors.cpu : at('temp', i)) : 'non disponibile'),
+    describe: describeLine('temp', deg, 'Temperatura CPU'), ...o,
   })
 
   // ---------- shared pieces ----------
@@ -539,7 +569,7 @@ export function mountServer(pane, route) {
       const cursor = new Cursor()
       const axis = new Axis()
       const charts = [
-        cpuChart({ cursor, axis, axisOwner: true }), ramChart({ cursor, axis }), netChart({ cursor, axis }), diskChart({ cursor, axis }),
+        cpuChart({ cursor, axis, axisOwner: true }), tempChart({ cursor, axis }), ramChart({ cursor, axis }), netChart({ cursor, axis }), diskChart({ cursor, axis }),
       ]
       const alerts = alertsBox()
       const heavy = liveList({ limit: 5, kind: 'groups', sortKey: () => 'mem', metric: () => 'mem', empty: () => h('p.srv-note', null, 'Niente in esecuzione.') })
@@ -564,9 +594,12 @@ export function mountServer(pane, route) {
           const n = v.now
           const hst = v.host
           machine.replaceChildren(...facts([
+            (hst.vendor || hst.product) && ['Computer', [hst.vendor, hst.product].filter(Boolean).join(' ')],
             ['Sistema', `${hst.os} (${hst.arch})`],
             ['Kernel', hst.kernel, 'mono'],
-            ['Processore', `${hst.cpu || 'CPU'}, ${hst.cores} core`],
+            ['Processore', cpuText(hst)],
+            n && hasTemp() && ['Temperatura CPU', deg(n.sensors.cpu)],
+            hst.disks?.length && ['Dischi', hst.disks.map(diskText).join(' · ')],
             n && ['Memoria', `${size(n.mem.total)}, ${n.mem.swapTotal ? `swap ${size(n.mem.swapTotal)}` : 'nessuno swap'}`],
             n && ['Acceso', `dal ${date(v.boot)}, da ${duration(n.uptime)}`],
             n && ['Carico medio', `${n.load.map((x) => x.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })).join(' · ')} (1, 5, 15 minuti)`],
@@ -580,12 +613,15 @@ export function mountServer(pane, route) {
 
     cpu() {
       const chart = cpuChart({ height: 132, table: { cols: [{ key: 'cpu', label: 'Media', fmt: pct }, { key: 'cpu', label: 'Massimo', fmt: pct, peak: true }] } })
+      const temp = tempChart({ height: 100, table: { cols: [{ key: 'temp', label: 'Temperatura', fmt: deg }, { key: 'temp', label: 'Massimo', fmt: deg, peak: true }] } })
       const cores = h('div.srv-meters')
       const breakdown = h('dl.facts.srv-facts')
+      const sensors = h('dl.facts.srv-facts')
+      const sensorsSec = section('Sensori', [sensors])
       const who = consumers({ title: 'Chi usa la CPU', key: 'cpu' })
-      const el = h('div.srv-page', null, section('Ultima ora', [chart.el]),
+      const el = h('div.srv-page', null, section('Ultima ora', [chart.el, temp.el]),
         h('div.srv-cols', null,
-          h('div', null, section('Core', [cores]), section('Dettaglio', [breakdown])),
+          h('div', null, section('Core', [cores]), section('Dettaglio', [breakdown]), sensorsSec),
           who.el))
       return {
         el,
@@ -593,9 +629,15 @@ export function mountServer(pane, route) {
           const n = v.now
           if (!n) return
           chart.update(v.hist)
+          temp.update(v.hist)
           meters(cores, n.cpu.cores.map((c, i) => [String(i + 1), c]))
+          const fq = n.freq || []
+          const fAvg = fq.length ? Math.round(fq.reduce((a, b) => a + b, 0) / fq.length) : null
           breakdown.replaceChildren(...facts([
-            ['Processore', `${v.host.cpu || 'CPU'}, ${v.host.cores} core`],
+            ['Processore', cpuText(v.host)],
+            hasTemp() && ['Temperatura', deg(n.sensors.cpu)],
+            fAvg && ['Frequenza', `${mhz(fAvg)} in media${fq.length > 1 ? ` (${fq.map(mhz).join(' · ')})` : ''}`],
+            v.host.freqMax && ['Frequenza possibile', `da ${mhz(v.host.freqMin || 0)} a ${mhz(v.host.freqMax)}${v.host.governor ? `, profilo ${v.host.governor}` : ''}`],
             ['Programmi', pct(n.cpu.user)],
             ['Sistema', pct(n.cpu.system)],
             ['Attesa del disco', pct(n.cpu.iowait)],
@@ -603,9 +645,23 @@ export function mountServer(pane, route) {
             ['Carico medio', `${n.load.map((x) => x.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })).join(' · ')} (1, 5, 15 minuti)`],
             n.psi.cpu !== null && ['In coda per la CPU', `${pct(n.psi.cpu)} del tempo, ultimi 10 secondi`],
           ]))
+          const sn = n.sensors || { temps: [], fans: [] }
+          const hw = v.host
+          sensorsSec.hidden = !sn.temps.length && !sn.fans.length && !n.power?.length && !hw.vendor
+          sensors.replaceChildren(...facts([
+            ...sn.temps.map((t) => [sensorName(t), `${deg(t.c)}${t.high ? `, alta ${deg(t.high)}` : ''}${t.crit ? `, critica ${deg(t.crit)}` : ''}`,
+              (t.crit && t.c >= t.crit - 5) || (t.high && t.c >= t.high) ? 'bad' : '']),
+            ...sn.fans.map((f) => [sensorName(f), `${number(f.rpm)} giri/min`]),
+            ...(n.power || []).map((p) => (p.type === 'Battery'
+              ? [`Batteria ${p.name}`, `${p.capacity ?? '?'}%${p.status ? `, ${p.status}` : ''}`]
+              : [`Alimentazione ${p.name}`, p.online ? 'collegata' : 'scollegata'])),
+            !sn.fans.length && sn.temps.length && ['Ventole', 'nessun sensore leggibile'],
+            hw.board && ['Scheda madre', hw.board],
+            hw.bios && ['BIOS', hw.bios],
+          ]))
           who.update()
         },
-        destroy: () => chart.destroy(),
+        destroy: () => { chart.destroy(); temp.destroy() },
       }
     },
 
@@ -667,7 +723,7 @@ export function mountServer(pane, route) {
           const d = v.now?.disk
           if (d) {
             details.replaceChildren(...facts([
-              ['Disco', d.disks.join(', ') || 'nessuno', 'mono'],
+              ...(v.host.disks?.length ? v.host.disks.map((x) => [`Disco ${x.name}`, diskText(x)]) : [['Disco', d.disks.join(', ') || 'nessuno', 'mono']]),
               ['Occupato', `${pct(d.busy)} del tempo`],
               ['Letti dall\'avvio', size(d.rdTotal)],
               ['Scritti dall\'avvio', size(d.wrTotal)],
