@@ -1,0 +1,14 @@
+[Unit]
+Description=Filebox socket (files.lkev.in, reached only through Caddy)
+
+[Socket]
+# Only ubuntu (the owner) and the caddy group can connect: not www-data/PHP,
+# not containers, not anything else on the host.
+ListenStream=/run/filebox.sock
+SocketUser=ubuntu
+SocketGroup=caddy
+SocketMode=0660
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

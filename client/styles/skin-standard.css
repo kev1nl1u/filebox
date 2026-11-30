@@ -1,0 +1,77 @@
+/* Standard: the category convention played straight, in the manner of the
+   iOS Files app. Back button with the parent's name, large title, rounded
+   search field, filled folders, chevrons, translucent bars. */
+
+[data-skin="standard"] .hdr { grid-template-areas: "back . actions" "title title title"; border-bottom: 1px solid var(--line); }
+[data-skin="standard"] .hdr .crumbs { display: none; }
+[data-skin="standard"] .hdr-back { color: var(--accent); padding-right: 8px; }
+[data-skin="standard"] .hdr-back-label { display: inline; font-size: 17px; max-width: 42vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-skin="standard"] .hdr-back .i { width: 24px; height: 24px; stroke-width: 2.2; }
+[data-skin="standard"] .hdr-title { font-size: 30px; font-weight: 700; letter-spacing: 0.005em; padding: 0 12px 8px; min-height: 44px; }
+[data-skin="standard"] .hdr-back[hidden] + .hdr-title { padding-left: 12px; }
+[data-skin="standard"] .hdr:has(.hdr-back[hidden]) .hdr-actions { min-height: 44px; }
+[data-skin="standard"] .hdr[data-kind="file"] { grid-template-areas: "back title actions"; }
+[data-skin="standard"] .hdr[data-kind="file"] .hdr-title { font-size: 17px; font-weight: 600; padding: 0 6px; justify-content: center; min-height: 44px; }
+[data-skin="standard"] .hdr-actions { color: var(--accent); }
+[data-skin="standard"] .hdr-save { background: transparent; color: var(--accent); font-size: 17px; font-weight: 700; padding: 0 8px; }
+
+[data-skin="standard"] .tb { border-bottom: 0; padding: 2px 4px 10px 12px; }
+[data-skin="standard"] .tb-filter { height: 36px; background: var(--surface-2); border-radius: 10px; }
+[data-skin="standard"] .tb-filter .i { width: 32px; height: 18px; }
+[data-skin="standard"] .tb-filter input { font-size: 17px; }
+
+[data-skin="standard"] .row-m .ic { width: 32px; height: 32px; color: var(--text-3); stroke-width: 1.4; }
+[data-skin="standard"] .row[data-type="dir"] .ic { color: var(--folder); fill: var(--folder); stroke: var(--folder); }
+[data-skin="standard"] .row-c { padding-left: 4px; }
+[data-skin="standard"] .row-n { font-size: 16px; font-weight: 400; }
+[data-skin="standard"] .row[data-type="dir"] .row-n { font-weight: 400; }
+[data-skin="standard"] .row-meta { font-size: 13px; }
+[data-skin="standard"] .row::after { left: var(--m-w); }
+[data-skin="standard"] .row[data-type="dir"] .chev { display: block; }
+[data-skin="standard"] .pen { display: block; position: absolute; width: 8px; height: 8px; border-radius: 50%; left: 4px; top: calc(50% - 4px); background: var(--dirty); }
+[data-skin="standard"] .row-m .badge { right: 10px; bottom: 12px; }
+[data-skin="standard"] .app.selecting .row-m .ic { display: none; }
+[data-skin="standard"] .app.selecting .row-m .check {
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line-2); color: #fff;
+}
+[data-skin="standard"] .app.selecting .row-m .check .i { width: 15px; height: 15px; stroke-width: 2.6; opacity: 0; }
+[data-skin="standard"] .row[aria-selected="true"] .check { background: var(--accent); border-color: var(--accent); }
+[data-skin="standard"] .row[aria-selected="true"] .check .i { opacity: 1; }
+
+[data-skin="standard"] .ab {
+  background: color-mix(in srgb, var(--bg-2) 88%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+}
+[data-skin="standard"] .ab-btn { font-weight: 500; font-size: 11px; }
+
+[data-skin="standard"] .cm-editor .cm-gutters { background: var(--gutter-bg); border-right: 1px solid var(--line); color: var(--gutter-fg); }
+[data-skin="standard"] .cm-changes { width: 5px; }
+[data-skin="standard"] .cm-pen svg { display: none; }
+[data-skin="standard"] .cm-pen::before { content: ""; position: absolute; right: 0; top: 2px; bottom: 2px; width: 3px; border-radius: 2px; background: var(--dirty); }
+[data-skin="standard"] .saved-anim .cm-pen::before { animation: s-bar-out 0.6s ease-out forwards; }
+@keyframes s-bar-out { to { opacity: 0; transform: scaleY(0.4); } }
+[data-skin="standard"] .fv-status .changes .i { display: none; }
+[data-skin="standard"] .app, [data-skin="standard"].app { --file-x: 16px; }
+[data-skin="standard"] .banner > .i { margin-left: 0; }
+
+/* Server page: a segmented control under the large title, content inset like a grouped list. */
+[data-skin="standard"] .hdr[data-crumbs="tabs"] { grid-template-areas: "back . actions" "title title title" "crumbs crumbs crumbs"; }
+[data-skin="standard"] .tabs { margin: 0 12px 10px; padding: 2px; gap: 2px; border-radius: 9px; background: var(--surface-2); }
+[data-skin="standard"] .tab { flex: 1 0 auto; min-height: 32px; padding: 0 7px; border-radius: 7px; font-size: 13px; font-weight: 500; color: var(--text); }
+[data-skin="standard"] .tab[aria-selected="true"] { background: var(--surface); font-weight: 600; box-shadow: 0 1px 3px var(--shadow), 0 0 0 0.5px var(--line); }
+[data-mode="dark"] [data-skin="standard"] .tab[aria-selected="true"],
+[data-mode="dark"][data-skin="standard"] .tab[aria-selected="true"] { background: var(--line-2); }
+@media (min-width: 700px) { [data-skin="standard"] .tabs { align-self: start; justify-self: start; } [data-skin="standard"] .tab { padding: 0 16px; font-size: 13.5px; } }
+[data-skin="standard"] .srv { --cx: 20px; }
+[data-skin="standard"] .srv-alert > .i { margin: 0; }
+[data-skin="standard"] .tc-n {
+  left: auto; right: 4px; width: auto; padding: 0 3px; border-radius: 3px; transform: none;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+}
+[data-skin="standard"] .tc-n.up { top: 5px; }
+[data-skin="standard"] .tc-n.down { top: auto; bottom: 5px; }
+[data-skin="standard"] .tc-ic { position: static; display: inline-grid; width: auto; height: auto; margin-right: -6px; align-self: center; }
+[data-skin="standard"] .srv-meter { grid-template-columns: 26px minmax(0, 1fr) 56px; }
+[data-skin="standard"] .srv-meter-k { position: static; width: auto; text-align: left; }
+[data-skin="standard"] .srv-list .row-size { display: block; font-size: 15px; color: var(--text-3); }
+[data-skin="standard"] .srv-status .srv-dot { position: static; flex: none; }

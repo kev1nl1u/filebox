@@ -1,0 +1,109 @@
+/* Quaderno: the squared school notebook. Squares live only in the margin column,
+   the red margin rule runs through every working area, red pen marks what is not
+   saved yet, and on save each mark redraws itself as a tick before the ink settles. */
+
+[data-skin="quaderno"] .hdr { padding-bottom: 2px; }
+[data-skin="quaderno"] .hdr .crumbs { padding: 0 14px 9px 50px; margin-top: -4px; }
+[data-skin="quaderno"] .hdr:has(.hdr-back[hidden]) .crumbs { padding-left: 14px; }
+[data-skin="quaderno"] .crumb {
+  height: 26px; padding: 0 1px; font: 400 12.5px/26px var(--font-mono); color: var(--hdr-fg-2);
+}
+[data-skin="quaderno"] .crumbs li:nth-child(n + 3) .crumb::before { content: "/"; opacity: 0.55; padding-right: 1px; }
+[data-skin="quaderno"] .crumb[aria-current="page"] { color: var(--hdr-fg); font-weight: 600; }
+@media (hover: hover) { [data-skin="quaderno"] .crumb:hover { color: var(--hdr-fg); text-decoration: underline; text-underline-offset: 3px; } }
+
+/* The margin: squares in the first column, the red rule at its edge. */
+[data-skin="quaderno"] :is(.list-scroll, .tail, .page-scroll, .tb, .fv-status, .banner, .tail-bar, .fv-loading) {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(90deg, transparent calc(var(--m-w) - 0.75px), var(--margin) calc(var(--m-w) - 0.75px), var(--margin) calc(var(--m-w) + 0.75px), transparent calc(var(--m-w) + 0.75px)),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px, transparent 22px, var(--grid) 22px, var(--grid) 23px, transparent 23px);
+  background-size: 100% 100%, var(--m-w) 22px, var(--m-w) 100%;
+  background-repeat: no-repeat, repeat-y, no-repeat;
+}
+[data-skin="quaderno"] :is(.list-scroll, .tail, .page-scroll) { background-attachment: local, local, local; }
+[data-skin="quaderno"] .banner.danger { background-color: var(--danger-soft); }
+[data-skin="quaderno"] .tb { border-bottom-color: var(--grid); }
+[data-skin="quaderno"] .row::after { left: calc(var(--m-w) + 0.75px); background: var(--grid); }
+
+[data-skin="quaderno"] .w { display: block; }
+[data-skin="quaderno"] .pen {
+  display: block; position: absolute; width: 10px; height: 10px; right: 5px; top: 16px;
+  background: var(--dirty); border-radius: 52% 46% 55% 44% / 48% 55% 45% 52%;
+}
+[data-skin="quaderno"] .row[data-type="dir"] .ic { stroke-width: 1.9; }
+[data-skin="quaderno"] .app.selecting .row-m .ic { display: none; }
+[data-skin="quaderno"] .app.selecting .row-m .check {
+  display: grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid var(--accent); border-radius: 2px; color: var(--on-accent);
+}
+[data-skin="quaderno"] .app.selecting .row-m .check .i { width: 16px; height: 16px; stroke-width: 2.4; opacity: 0; }
+[data-skin="quaderno"] .row[aria-selected="true"] .check { background: var(--accent); }
+[data-skin="quaderno"] .row[aria-selected="true"] .check .i { opacity: 1; }
+
+[data-skin="quaderno"] .ab { border-top-color: var(--grid); }
+/* Dropping files lays the whole page on squares: the grid shows up as a real state. */
+[data-skin="quaderno"] .drop {
+  border: 1.5px solid var(--accent);
+  background-color: color-mix(in srgb, var(--bg) 90%, transparent);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+[data-skin="quaderno"] .toast:not(.error) { background: var(--hdr-bg); color: var(--hdr-fg); }
+[data-skin="quaderno"] .side { background: var(--bg-2); }
+[data-skin="quaderno"] .side-top b { color: var(--accent); }
+
+/* Editor: the gutter is the margin. */
+[data-skin="quaderno"] .cm-editor .cm-gutters {
+  min-width: var(--m-w); background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px; background-position: 0 5px;
+  border-right: 1.5px solid var(--margin); color: var(--gutter-fg);
+}
+[data-skin="quaderno"] .cm-editor .cm-activeLineGutter { background: color-mix(in srgb, var(--accent-soft) 70%, transparent); }
+[data-skin="quaderno"] .cm-editor .cm-lineNumbers .cm-gutterElement.changed { color: var(--dirty); font-weight: 650; }
+[data-skin="quaderno"] .cm-pen .mark { stroke: var(--dirty); stroke-width: 2.4; }
+[data-skin="quaderno"] .cm-pen .tick { stroke: var(--dirty); stroke-width: 2.2; stroke-dasharray: 16; stroke-dashoffset: 16; opacity: 0; }
+[data-skin="quaderno"] .saved-anim .cm-pen .mark { animation: q-mark-out 0.16s ease-out forwards; }
+[data-skin="quaderno"] .saved-anim .cm-pen .tick {
+  opacity: 1;
+  animation: q-tick-draw 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s forwards, q-ink-settle 0.45s ease-out 0.55s forwards;
+}
+@keyframes q-mark-out { to { opacity: 0; transform: translateY(2px); } }
+@keyframes q-tick-draw { to { stroke-dashoffset: 0; } }
+@keyframes q-ink-settle { to { stroke: var(--accent); } }
+[data-skin="quaderno"] .fv-status .saved { color: var(--accent); }
+
+/* Server page: the tabs ride in the band, in the path's row; the active one is
+   underlined in paper white. On a phone they share the width; wider, they line up under the title. */
+[data-skin="quaderno"] .hdr .tabs { padding: 0 4px; margin-top: -6px; }
+[data-skin="quaderno"] .tab { flex: 1 0 auto; padding: 0 8px; font-size: 14px; color: var(--hdr-fg-2); border-radius: var(--radius-sm); }
+[data-skin="quaderno"] .tab[aria-selected="true"] { color: var(--hdr-fg); }
+[data-skin="quaderno"] .tab[aria-selected="true"]::after {
+  content: ""; position: absolute; left: 8px; right: 8px; bottom: 7px; height: 2.5px; border-radius: 2px; background: currentColor;
+}
+[data-skin="quaderno"] .tab:active { background: var(--hdr-press); }
+[data-skin="quaderno"] .tab:focus-visible { outline-color: var(--hdr-fg); outline-offset: -6px; }
+@media (hover: hover) { [data-skin="quaderno"] .tab:hover { color: var(--hdr-fg); } }
+@media (max-width: 379px) {
+  [data-skin="quaderno"] .tab { padding: 0 6px; font-size: 13.5px; }
+  [data-skin="quaderno"] .tab[aria-selected="true"]::after { left: 6px; right: 6px; }
+}
+/* Wide: the second column is a facing page with its own margin, rule and squares. */
+@container srv (min-width: 860px) {
+  [data-skin="quaderno"] .srv-cols > :last-child {
+    background-image:
+      linear-gradient(90deg, transparent calc(var(--m-w) - 0.75px), var(--margin) calc(var(--m-w) - 0.75px), var(--margin) calc(var(--m-w) + 0.75px), transparent calc(var(--m-w) + 0.75px)),
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px, transparent 22px, var(--grid) 22px, var(--grid) 23px, transparent 23px);
+    background-size: 100% 100%, var(--m-w) 22px, var(--m-w) 100%;
+    background-repeat: no-repeat, repeat-y, no-repeat;
+    background-color: var(--bg);
+  }
+}
+[data-skin="quaderno"] .srv-alert .txt b { color: var(--dirty); }
+@media (min-width: 700px) {
+  [data-skin="quaderno"] .hdr .tabs { padding-left: 44px; }
+  [data-skin="quaderno"] .tab { flex: none; padding: 0 12px; font-size: 14.5px; }
+  [data-skin="quaderno"] .tab[aria-selected="true"]::after { left: 12px; right: 12px; }
+}

@@ -1,0 +1,728 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-27T12:46:18+00:00",
+  "title": "Design System: Filebox",
+  "extensions": {
+    "colorMeta": {
+      "bic-ink": {
+        "role": "primary",
+        "displayName": "Bic Ink",
+        "canonical": "#1F45A8",
+        "oklch": "oklch(42.8% 0.165 264.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.098 264.4)",
+          "oklch(26.4% 0.115 264.4)",
+          "oklch(37.9% 0.132 264.4)",
+          "oklch(49.3% 0.149 264.4)",
+          "oklch(60.7% 0.164 264.4)",
+          "oklch(72.1% 0.147 264.4)",
+          "oklch(83.6% 0.130 264.4)",
+          "oklch(95.0% 0.113 264.4)"
+        ]
+      },
+      "bic-ink-deep": {
+        "role": "primary",
+        "displayName": "Bic Ink Deep",
+        "canonical": "#16358A",
+        "oklch": "oklch(36.5% 0.146 264.7)",
+        "tonalRamp": [
+          "oklch(15.0% 0.087 264.7)",
+          "oklch(26.4% 0.102 264.7)",
+          "oklch(37.9% 0.117 264.7)",
+          "oklch(49.3% 0.132 264.7)",
+          "oklch(60.7% 0.145 264.7)",
+          "oklch(72.1% 0.130 264.7)",
+          "oklch(83.6% 0.115 264.7)",
+          "oklch(95.0% 0.100 264.7)"
+        ]
+      },
+      "ink-wash": {
+        "role": "primary",
+        "displayName": "Ink Wash",
+        "canonical": "#E6EDFA",
+        "oklch": "oklch(94.5% 0.019 263.0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.019 263.0)",
+          "oklch(26.4% 0.019 263.0)",
+          "oklch(37.9% 0.019 263.0)",
+          "oklch(49.3% 0.019 263.0)",
+          "oklch(60.7% 0.019 263.0)",
+          "oklch(72.1% 0.019 263.0)",
+          "oklch(83.6% 0.019 263.0)",
+          "oklch(95.0% 0.019 263.0)"
+        ]
+      },
+      "cool-paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#FCFDFE",
+        "oklch": "oklch(99.4% 0.002 247.8)",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 247.8)",
+          "oklch(26.4% 0.002 247.8)",
+          "oklch(37.9% 0.002 247.8)",
+          "oklch(49.3% 0.002 247.8)",
+          "oklch(60.7% 0.002 247.8)",
+          "oklch(72.1% 0.002 247.8)",
+          "oklch(83.6% 0.002 247.8)",
+          "oklch(95.0% 0.002 247.8)"
+        ]
+      },
+      "paper-shade": {
+        "role": "neutral",
+        "displayName": "Paper Shade",
+        "canonical": "#F2F6F9",
+        "oklch": "oklch(97.1% 0.006 239.8)",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 239.8)",
+          "oklch(26.4% 0.006 239.8)",
+          "oklch(37.9% 0.006 239.8)",
+          "oklch(49.3% 0.006 239.8)",
+          "oklch(60.7% 0.006 239.8)",
+          "oklch(72.1% 0.006 239.8)",
+          "oklch(83.6% 0.006 239.8)",
+          "oklch(95.0% 0.006 239.8)"
+        ]
+      },
+      "square-line": {
+        "role": "neutral",
+        "displayName": "Square Line",
+        "canonical": "#D7E4EC",
+        "oklch": "oklch(91.1% 0.018 234.5)",
+        "tonalRamp": [
+          "oklch(15.0% 0.018 234.5)",
+          "oklch(26.4% 0.018 234.5)",
+          "oklch(37.9% 0.018 234.5)",
+          "oklch(49.3% 0.018 234.5)",
+          "oklch(60.7% 0.018 234.5)",
+          "oklch(72.1% 0.018 234.5)",
+          "oklch(83.6% 0.018 234.5)",
+          "oklch(95.0% 0.018 234.5)"
+        ]
+      },
+      "square-line-strong": {
+        "role": "neutral",
+        "displayName": "Square Line Strong",
+        "canonical": "#B4C8D5",
+        "oklch": "oklch(82.2% 0.028 236.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.017 236.3)",
+          "oklch(26.4% 0.020 236.3)",
+          "oklch(37.9% 0.023 236.3)",
+          "oklch(49.3% 0.026 236.3)",
+          "oklch(60.7% 0.028 236.3)",
+          "oklch(72.1% 0.025 236.3)",
+          "oklch(83.6% 0.022 236.3)",
+          "oklch(95.0% 0.019 236.3)"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#1B1F27",
+        "oklch": "oklch(23.9% 0.017 264.2)",
+        "tonalRamp": [
+          "oklch(15.0% 0.017 264.2)",
+          "oklch(26.4% 0.017 264.2)",
+          "oklch(37.9% 0.017 264.2)",
+          "oklch(49.3% 0.017 264.2)",
+          "oklch(60.7% 0.017 264.2)",
+          "oklch(72.1% 0.017 264.2)",
+          "oklch(83.6% 0.017 264.2)",
+          "oklch(95.0% 0.017 264.2)"
+        ]
+      },
+      "graphite-soft": {
+        "role": "neutral",
+        "displayName": "Graphite Soft",
+        "canonical": "#3F4752",
+        "oklch": "oklch(39.5% 0.021 256.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.013 256.4)",
+          "oklch(26.4% 0.015 256.4)",
+          "oklch(37.9% 0.017 256.4)",
+          "oklch(49.3% 0.019 256.4)",
+          "oklch(60.7% 0.021 256.4)",
+          "oklch(72.1% 0.019 256.4)",
+          "oklch(83.6% 0.017 256.4)",
+          "oklch(95.0% 0.015 256.4)"
+        ]
+      },
+      "pencil": {
+        "role": "neutral",
+        "displayName": "Pencil",
+        "canonical": "#5F6875",
+        "oklch": "oklch(51.4% 0.023 257.5)",
+        "tonalRamp": [
+          "oklch(15.0% 0.014 257.5)",
+          "oklch(26.4% 0.016 257.5)",
+          "oklch(37.9% 0.019 257.5)",
+          "oklch(49.3% 0.021 257.5)",
+          "oklch(60.7% 0.023 257.5)",
+          "oklch(72.1% 0.021 257.5)",
+          "oklch(83.6% 0.018 257.5)",
+          "oklch(95.0% 0.016 257.5)"
+        ]
+      },
+      "margin-red": {
+        "role": "secondary",
+        "displayName": "Margin Red",
+        "canonical": "#E2483D",
+        "oklch": "oklch(61.8% 0.192 28.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.114 28.1)",
+          "oklch(26.4% 0.134 28.1)",
+          "oklch(37.9% 0.154 28.1)",
+          "oklch(49.3% 0.174 28.1)",
+          "oklch(60.7% 0.191 28.1)",
+          "oklch(72.1% 0.171 28.1)",
+          "oklch(83.6% 0.152 28.1)",
+          "oklch(95.0% 0.132 28.1)"
+        ]
+      },
+      "red-pen": {
+        "role": "secondary",
+        "displayName": "Red Pen",
+        "canonical": "#D3302A",
+        "oklch": "oklch(56.8% 0.200 27.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.119 27.9)",
+          "oklch(26.4% 0.140 27.9)",
+          "oklch(37.9% 0.160 27.9)",
+          "oklch(49.3% 0.181 27.9)",
+          "oklch(60.7% 0.199 27.9)",
+          "oklch(72.1% 0.178 27.9)",
+          "oklch(83.6% 0.158 27.9)",
+          "oklch(95.0% 0.137 27.9)"
+        ]
+      },
+      "correction-red": {
+        "role": "secondary",
+        "displayName": "Correction Red",
+        "canonical": "#C62A22",
+        "oklch": "oklch(53.9% 0.193 28.6)",
+        "tonalRamp": [
+          "oklch(15.0% 0.115 28.6)",
+          "oklch(26.4% 0.135 28.6)",
+          "oklch(37.9% 0.155 28.6)",
+          "oklch(49.3% 0.174 28.6)",
+          "oklch(60.7% 0.192 28.6)",
+          "oklch(72.1% 0.172 28.6)",
+          "oklch(83.6% 0.152 28.6)",
+          "oklch(95.0% 0.132 28.6)"
+        ]
+      },
+      "green-pen": {
+        "role": "tertiary",
+        "displayName": "Green Pen",
+        "canonical": "#17784A",
+        "oklch": "oklch(50.7% 0.113 156.8)",
+        "tonalRamp": [
+          "oklch(15.0% 0.067 156.8)",
+          "oklch(26.4% 0.079 156.8)",
+          "oklch(37.9% 0.090 156.8)",
+          "oklch(49.3% 0.102 156.8)",
+          "oklch(60.7% 0.112 156.8)",
+          "oklch(72.1% 0.101 156.8)",
+          "oklch(83.6% 0.089 156.8)",
+          "oklch(95.0% 0.077 156.8)"
+        ]
+      },
+      "copy-pencil": {
+        "role": "tertiary",
+        "displayName": "Copy Pencil",
+        "canonical": "#6B3FA6",
+        "oklch": "oklch(47.3% 0.160 300.0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.095 300.0)",
+          "oklch(26.4% 0.111 300.0)",
+          "oklch(37.9% 0.128 300.0)",
+          "oklch(49.3% 0.144 300.0)",
+          "oklch(60.7% 0.159 300.0)",
+          "oklch(72.1% 0.142 300.0)",
+          "oklch(83.6% 0.126 300.0)",
+          "oklch(95.0% 0.109 300.0)"
+        ]
+      },
+      "highlighter": {
+        "role": "tertiary",
+        "displayName": "Highlighter",
+        "canonical": "#FFE873",
+        "oklch": "oklch(92.7% 0.139 98.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.083 98.4)",
+          "oklch(26.4% 0.097 98.4)",
+          "oklch(37.9% 0.111 98.4)",
+          "oklch(49.3% 0.126 98.4)",
+          "oklch(60.7% 0.138 98.4)",
+          "oklch(72.1% 0.124 98.4)",
+          "oklch(83.6% 0.110 98.4)",
+          "oklch(95.0% 0.095 98.4)"
+        ]
+      },
+      "notebook-cover-night": {
+        "role": "neutral",
+        "displayName": "Notebook Cover Night",
+        "canonical": "#0F1525",
+        "oklch": "oklch(19.9% 0.034 267.7)",
+        "tonalRamp": [
+          "oklch(15.0% 0.020 267.7)",
+          "oklch(26.4% 0.023 267.7)",
+          "oklch(37.9% 0.027 267.7)",
+          "oklch(49.3% 0.030 267.7)",
+          "oklch(60.7% 0.033 267.7)",
+          "oklch(72.1% 0.030 267.7)",
+          "oklch(83.6% 0.026 267.7)",
+          "oklch(95.0% 0.023 267.7)"
+        ]
+      },
+      "night-band": {
+        "role": "neutral",
+        "displayName": "Night Band",
+        "canonical": "#1E3C96",
+        "oklch": "oklch(39.4% 0.152 265.6)",
+        "tonalRamp": [
+          "oklch(15.0% 0.090 265.6)",
+          "oklch(26.4% 0.106 265.6)",
+          "oklch(37.9% 0.122 265.6)",
+          "oklch(49.3% 0.137 265.6)",
+          "oklch(60.7% 0.151 265.6)",
+          "oklch(72.1% 0.135 265.6)",
+          "oklch(83.6% 0.120 265.6)",
+          "oklch(95.0% 0.104 265.6)"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#8FB0FF",
+        "oklch": "oklch(76.4% 0.120 266.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.071 266.3)",
+          "oklch(26.4% 0.084 266.3)",
+          "oklch(37.9% 0.096 266.3)",
+          "oklch(49.3% 0.108 266.3)",
+          "oklch(60.7% 0.119 266.3)",
+          "oklch(72.1% 0.107 266.3)",
+          "oklch(83.6% 0.094 266.3)",
+          "oklch(95.0% 0.082 266.3)"
+        ]
+      },
+      "metro-station-red": {
+        "role": "skin",
+        "displayName": "Metro Station Red",
+        "canonical": "#E30613",
+        "oklch": "oklch(57.7% 0.234 28.0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.139 28.0)",
+          "oklch(26.4% 0.163 28.0)",
+          "oklch(37.9% 0.187 28.0)",
+          "oklch(49.3% 0.211 28.0)",
+          "oklch(60.7% 0.232 28.0)",
+          "oklch(72.1% 0.208 28.0)",
+          "oklch(83.6% 0.184 28.0)",
+          "oklch(95.0% 0.160 28.0)"
+        ]
+      },
+      "metro-line-green": {
+        "role": "skin",
+        "displayName": "Metro Line Green",
+        "canonical": "#009B4E",
+        "oklch": "oklch(60.4% 0.159 151.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.095 151.9)",
+          "oklch(26.4% 0.111 151.9)",
+          "oklch(37.9% 0.127 151.9)",
+          "oklch(49.3% 0.144 151.9)",
+          "oklch(60.7% 0.158 151.9)",
+          "oklch(72.1% 0.142 151.9)",
+          "oklch(83.6% 0.125 151.9)",
+          "oklch(95.0% 0.109 151.9)"
+        ]
+      },
+      "metro-works-yellow": {
+        "role": "skin",
+        "displayName": "Metro Works Yellow",
+        "canonical": "#F7B500",
+        "oklch": "oklch(81.3% 0.167 82.0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.100 82.0)",
+          "oklch(26.4% 0.117 82.0)",
+          "oklch(37.9% 0.134 82.0)",
+          "oklch(49.3% 0.151 82.0)",
+          "oklch(60.7% 0.166 82.0)",
+          "oklch(72.1% 0.149 82.0)",
+          "oklch(83.6% 0.132 82.0)",
+          "oklch(95.0% 0.115 82.0)"
+        ]
+      },
+      "metro-line-blue": {
+        "role": "skin",
+        "displayName": "Metro Line Blue",
+        "canonical": "#0057A8",
+        "oklch": "oklch(46.1% 0.148 254.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.088 254.3)",
+          "oklch(26.4% 0.103 254.3)",
+          "oklch(37.9% 0.119 254.3)",
+          "oklch(49.3% 0.134 254.3)",
+          "oklch(60.7% 0.147 254.3)",
+          "oklch(72.1% 0.132 254.3)",
+          "oklch(83.6% 0.117 254.3)",
+          "oklch(95.0% 0.102 254.3)"
+        ]
+      },
+      "metro-line-lilac": {
+        "role": "skin",
+        "displayName": "Metro Line Lilac",
+        "canonical": "#8E4FA0",
+        "oklch": "oklch(53.4% 0.139 318.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.083 318.4)",
+          "oklch(26.4% 0.097 318.4)",
+          "oklch(37.9% 0.111 318.4)",
+          "oklch(49.3% 0.125 318.4)",
+          "oklch(60.7% 0.138 318.4)",
+          "oklch(72.1% 0.124 318.4)",
+          "oklch(83.6% 0.109 318.4)",
+          "oklch(95.0% 0.095 318.4)"
+        ]
+      },
+      "metro-enamel": {
+        "role": "skin",
+        "displayName": "Metro Enamel",
+        "canonical": "#FFFFFF",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "metro-tile": {
+        "role": "skin",
+        "displayName": "Metro Tile",
+        "canonical": "#EEF0F3",
+        "oklch": "oklch(95.4% 0.005 258.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 258.3)",
+          "oklch(26.4% 0.005 258.3)",
+          "oklch(37.9% 0.005 258.3)",
+          "oklch(49.3% 0.005 258.3)",
+          "oklch(60.7% 0.005 258.3)",
+          "oklch(72.1% 0.005 258.3)",
+          "oklch(83.6% 0.005 258.3)",
+          "oklch(95.0% 0.005 258.3)"
+        ]
+      },
+      "metro-black": {
+        "role": "skin",
+        "displayName": "Metro Black",
+        "canonical": "#121212",
+        "oklch": "oklch(18.2% 0.000 89.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "standard-blue": {
+        "role": "skin",
+        "displayName": "Standard Blue",
+        "canonical": "#0067D6",
+        "oklch": "oklch(53.2% 0.189 257.0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.112 257.0)",
+          "oklch(26.4% 0.132 257.0)",
+          "oklch(37.9% 0.151 257.0)",
+          "oklch(49.3% 0.170 257.0)",
+          "oklch(60.7% 0.187 257.0)",
+          "oklch(72.1% 0.168 257.0)",
+          "oklch(83.6% 0.149 257.0)",
+          "oklch(95.0% 0.129 257.0)"
+        ]
+      },
+      "standard-folder": {
+        "role": "skin",
+        "displayName": "Standard Folder",
+        "canonical": "#4FA0F5",
+        "oklch": "oklch(69.3% 0.149 251.8)",
+        "tonalRamp": [
+          "oklch(15.0% 0.088 251.8)",
+          "oklch(26.4% 0.104 251.8)",
+          "oklch(37.9% 0.119 251.8)",
+          "oklch(49.3% 0.134 251.8)",
+          "oklch(60.7% 0.148 251.8)",
+          "oklch(72.1% 0.132 251.8)",
+          "oklch(83.6% 0.117 251.8)",
+          "oklch(95.0% 0.102 251.8)"
+        ]
+      },
+      "standard-grouped": {
+        "role": "skin",
+        "displayName": "Standard Grouped",
+        "canonical": "#F2F2F7",
+        "oklch": "oklch(96.3% 0.007 286.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 286.3)",
+          "oklch(26.4% 0.007 286.3)",
+          "oklch(37.9% 0.007 286.3)",
+          "oklch(49.3% 0.007 286.3)",
+          "oklch(60.7% 0.007 286.3)",
+          "oklch(72.1% 0.007 286.3)",
+          "oklch(83.6% 0.007 286.3)",
+          "oklch(95.0% 0.007 286.3)"
+        ]
+      },
+      "standard-secondary": {
+        "role": "skin",
+        "displayName": "Standard Secondary",
+        "canonical": "#6C6C70",
+        "oklch": "oklch(53.3% 0.006 286.2)",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 286.2)",
+          "oklch(26.4% 0.006 286.2)",
+          "oklch(37.9% 0.006 286.2)",
+          "oklch(49.3% 0.006 286.2)",
+          "oklch(60.7% 0.006 286.2)",
+          "oklch(72.1% 0.006 286.2)",
+          "oklch(83.6% 0.006 286.2)",
+          "oklch(95.0% 0.006 286.2)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Title",
+        "purpose": "Header band titles; Metropolitana and Standard restyle it per skin."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "List names (520; folders 640)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Metadata lines with tabular figures."
+      },
+      "path": {
+        "displayName": "Path",
+        "purpose": "The tappable mono path under the band."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Editor and log lines, one 22px square per line."
+      },
+      "metro-station": {
+        "displayName": "Metro station",
+        "purpose": "Folder names on the Metropolitana red band, uppercase."
+      },
+      "standard-large-title": {
+        "displayName": "Standard large title",
+        "purpose": "iOS-style large title of the Standard skin."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-lift",
+        "value": "0 -8px 40px var(--shadow)",
+        "purpose": "Bottom sheets on phones."
+      },
+      {
+        "name": "dialog-lift",
+        "value": "0 18px 60px var(--shadow)",
+        "purpose": "Centred dialogs from 640px."
+      },
+      {
+        "name": "toast-lift",
+        "value": "0 8px 28px var(--shadow)",
+        "purpose": "Snackbars."
+      },
+      {
+        "name": "segment-lift",
+        "value": "0 1px 2px var(--shadow)",
+        "purpose": "Selected option of a segmented control."
+      },
+      {
+        "name": "shadow-colour",
+        "value": "rgb(17 30 66 / 0.18) light, rgb(0 0 0 / 0.5) dark",
+        "purpose": "Quaderno shadow tint: ink in light mode, black in dark mode."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-quick",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Pane slide-in (260ms), sheet rise (240ms), toast in (220ms)."
+      },
+      {
+        "name": "state-change",
+        "value": "0.12s to 0.15s ease-out",
+        "purpose": "Row hover, button press and border changes."
+      },
+      {
+        "name": "save-tick",
+        "value": "mark out 160ms; tick draw 340ms cubic-bezier(0.2, 0.8, 0.2, 1) after 100ms; ink settle 450ms after 550ms",
+        "purpose": "Quaderno signature: red-pen marks become ticks, then settle to ink."
+      },
+      {
+        "name": "metro-arrive",
+        "value": "320ms cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "The current station ring slides in when a folder opens."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animations and transitions 0.01ms",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sheet-dialog",
+        "value": "640px"
+      },
+      {
+        "name": "two-pane",
+        "value": "900px"
+      },
+      {
+        "name": "three-pane",
+        "value": "1200px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Header band",
+      "kind": "nav",
+      "refersTo": "header-band",
+      "description": "Quaderno header: back, folder title, actions, and the tappable mono path on one Bic-ink region.",
+      "html": "<header class=\"ds-band\"><button class=\"ds-band-ib\" aria-label=\"Indietro\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path d=\"M15 5l-7 7 7 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button><h1 class=\"ds-band-title\">backend</h1><nav class=\"ds-band-path\">/home/ubuntu/web/lkev.in/<b>backend</b></nav></header>",
+      "css": ".ds-band { background: #1F45A8; color: #fff; display: grid; grid-template-columns: auto 1fr; padding: 0 4px 9px; font-family: 'Archivo Variable', Archivo, system-ui, sans-serif; } .ds-band-ib { width: 44px; height: 48px; display: grid; place-items: center; background: none; border: 0; color: inherit; border-radius: 8px; cursor: pointer; } .ds-band-ib:hover, .ds-band-ib:focus-visible { background: rgb(255 255 255 / 0.14); outline: none; } .ds-band-title { margin: 0; align-self: center; font-size: 18px; font-weight: 650; letter-spacing: -0.005em; padding-left: 6px; } .ds-band-path { grid-column: 2; font: 12.5px/26px 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace; color: rgb(255 255 255 / 0.8); padding-left: 6px; } .ds-band-path b { color: #fff; font-weight: 600; }"
+    },
+    {
+      "name": "List row with margin",
+      "kind": "custom",
+      "refersTo": "list-row",
+      "description": "A 66px row: icon and unsaved red-pen dot in the squared margin, name and metadata right of the red rule, exact weight bar at the right edge.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-row-m\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path d=\"M6.5 3h7.5l4 4v13.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-17A.5.5 0 0 1 6.5 3zM14 3v4h4M10.5 12l-2 2 2 2M13.5 12l2 2-2 2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><i class=\"ds-pen\"></i></span><span class=\"ds-row-c\"><b>server.js</b><small><em>bozza non salvata</em> · 10,8 kB · oggi 21:36</small></span><span class=\"ds-w\"><i></i></span></div>",
+      "css": ".ds-row { position: relative; display: flex; align-items: center; height: 66px; background: #FCFDFE; color: #1B1F27; font-family: 'Archivo Variable', Archivo, system-ui, sans-serif; background-image: linear-gradient(90deg, transparent 43.25px, #E2483D 43.25px, #E2483D 44.75px, transparent 44.75px), linear-gradient(#D7E4EC 1px, transparent 1px), linear-gradient(90deg, #D7E4EC 1px, transparent 1px, transparent 22px, #D7E4EC 22px, #D7E4EC 23px, transparent 23px); background-size: 100% 100%, 44px 22px, 44px 100%; background-repeat: no-repeat, repeat-y, no-repeat; transition: background-color 0.12s ease-out; } .ds-row:hover { background-color: #E6EDFA; } .ds-row-m { width: 44px; display: grid; place-items: center; color: #1F45A8; position: relative; height: 100%; } .ds-pen { position: absolute; width: 10px; height: 10px; right: 5px; top: 16px; background: #D3302A; border-radius: 52% 46% 55% 44% / 48% 55% 45% 52%; } .ds-row-c { flex: 1; display: flex; flex-direction: column; padding: 0 10px 0 14px; } .ds-row-c b { font-size: 15.5px; line-height: 21px; font-weight: 520; } .ds-row-c small { font-size: 12.5px; line-height: 18px; color: #5F6875; font-variant-numeric: tabular-nums; } .ds-row-c em { font-style: normal; color: #D3302A; font-weight: 650; } .ds-w { width: 58px; height: 3px; margin-right: 14px; border-radius: 2px; background: rgb(31 69 168 / 0.1); overflow: hidden; } .ds-w i { display: block; width: 28%; height: 100%; background: #1F45A8; }"
+    },
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink-filled action, used for the one action a banner or sheet recommends.",
+      "html": "<button class=\"ds-btn-primary\">Sposta qui</button>",
+      "css": ".ds-btn-primary { font-family: 'Archivo Variable', Archivo, system-ui, sans-serif; min-height: 40px; padding: 0 16px; border-radius: 6px; border: 1px solid #1F45A8; background: #1F45A8; color: #fff; font-weight: 600; font-size: 15px; cursor: pointer; transition: background-color 0.15s ease-out, transform 0.1s ease-out; } .ds-btn-primary:hover { background: #16358A; border-color: #16358A; } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: 2px solid #1F45A8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Paper button with a strong square-line border for the other choices.",
+      "html": "<button class=\"ds-btn-secondary\">Annulla</button>",
+      "css": ".ds-btn-secondary { font-family: 'Archivo Variable', Archivo, system-ui, sans-serif; min-height: 40px; padding: 0 16px; border-radius: 6px; border: 1px solid #B4C8D5; background: #fff; color: #1B1F27; font-weight: 600; font-size: 15px; cursor: pointer; transition: border-color 0.15s ease-out; } .ds-btn-secondary:hover { border-color: #5F6875; } .ds-btn-secondary:focus-visible { outline: 2px solid #1F45A8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Save button",
+      "kind": "button",
+      "refersTo": "save-button",
+      "description": "White chip on the band with the number of changed blocks in a red-pen badge.",
+      "html": "<div class=\"ds-save-wrap\"><button class=\"ds-save\">Salva <span>2</span></button></div>",
+      "css": ".ds-save-wrap { background: #1F45A8; padding: 8px; display: inline-block; } .ds-save { font-family: 'Archivo Variable', Archivo, system-ui, sans-serif; height: 34px; padding: 0 12px 0 14px; border-radius: 6px; border: 0; background: #fff; color: #16358A; font-weight: 650; font-size: 14.5px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; } .ds-save span { min-width: 19px; height: 19px; border-radius: 10px; background: #D3302A; color: #fff; font-size: 11.5px; font-weight: 700; display: inline-grid; place-items: center; padding: 0 5px; } .ds-save:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Filter field",
+      "kind": "input",
+      "refersTo": "list-row",
+      "description": "Borderless filter on the margin row: icon in the margin, 16px text so phones do not zoom.",
+      "html": "<label class=\"ds-filter\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\"><circle cx=\"11\" cy=\"11\" r=\"6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"/><path d=\"M20 20l-4.2-4.2\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"/></svg><input placeholder=\"Filtra in backend\"></label>",
+      "css": ".ds-filter { display: flex; align-items: center; height: 44px; background: #FCFDFE; color: #5F6875; border-bottom: 1px solid #D7E4EC; background-image: linear-gradient(90deg, transparent 43.25px, #E2483D 43.25px, #E2483D 44.75px, transparent 44.75px); } .ds-filter svg { width: 44px; } .ds-filter input { font-family: 'Archivo Variable', Archivo, system-ui, sans-serif; flex: 1; border: 0; background: transparent; font-size: 16px; color: #1B1F27; outline: none; padding-left: 14px; caret-color: #1F45A8; } .ds-filter input::placeholder { color: #5F6875; } .ds-filter:focus-within { box-shadow: inset 0 -2px 0 #1F45A8; }"
+    },
+    {
+      "name": "Status line",
+      "kind": "custom",
+      "refersTo": "list-row",
+      "description": "Under the header of an open file: changes in red pen on the left, file facts on the right.",
+      "html": "<div class=\"ds-status\"><span class=\"ds-changes\">2 modifiche da salvare</span><span>JavaScript · UTF-8 · LF</span></div>",
+      "css": ".ds-status { font-family: 'Archivo Variable', Archivo, system-ui, sans-serif; display: flex; justify-content: space-between; gap: 12px; min-height: 32px; align-items: center; padding: 4px 14px 4px 58px; font-size: 12.5px; color: #5F6875; background: #FCFDFE; border-bottom: 1px solid #D7E4EC; background-image: linear-gradient(90deg, transparent 43.25px, #E2483D 43.25px, #E2483D 44.75px, transparent 44.75px); } .ds-changes { color: #D3302A; font-weight: 650; }"
+    },
+    {
+      "name": "Metro station band",
+      "kind": "nav",
+      "refersTo": "metro-station-band",
+      "description": "Metropolitana header: the path as a line with stations above the red station band.",
+      "html": "<header class=\"ds-metro\"><ol class=\"ds-line\"><li>home</li><li>ubuntu</li><li>web</li><li class=\"ds-cur\">lkev.in</li></ol><div class=\"ds-station\">LKEV.IN</div></header>",
+      "css": ".ds-metro { font-family: Arimo, 'Helvetica Neue', Helvetica, Arial, sans-serif; } .ds-line { list-style: none; margin: 0; padding: 10px 8px 6px; display: flex; position: relative; background: #fff; } .ds-line::before { content: ''; position: absolute; left: 40px; right: 40px; top: 17px; height: 6px; border-radius: 3px; background: #009B4E; } .ds-line li { width: 64px; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; color: #5D636B; position: relative; } .ds-line li::before { content: ''; width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: #fff; border: 4px solid #009B4E; } .ds-line li.ds-cur { color: #121212; font-weight: 700; } .ds-line li.ds-cur::before { width: 24px; height: 24px; margin-top: -3px; border: 5px solid #121212; } .ds-station { background: #E30613; color: #fff; height: 54px; display: flex; align-items: center; padding: 0 16px; font-size: 20px; font-weight: 700; letter-spacing: 0.04em; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Il quaderno a quadretti",
+    "overview": "Filebox shows the owner's server as it is, and the default skin reads it like the squared notebook every Italian student filled in: cool white paper, Bic-blue ink, a red margin ruled down the left of every page, and the teacher's red pen for what still needs attention. The margin is the system's spine: left of it lives what a thing *is* (type icon, selection square, line number, unsaved mark), right of it what it *says* (name, content). Squares appear only inside that margin column, never behind content, so the page stays a working surface and not a costume.\n\nIt is an Operate surface: the tool disappears into the task. Density is calm and phone-first (rows of three squares, code at one square per line), controls are the platform's standard ones, and expression is concentrated in four places: the ink band, the margin rule, the red pen, and the moment a save turns each red mark into a ticked check before the ink settles to blue.\n\nTwo alternate skins ride on exactly the same structure and controls, chosen in Impostazioni and stored on the server: **Metropolitana** (Bob Noorda's Milan metro wayfinding: the path is a line with stations, the folder is the station name on the red band, roots have line colours, open changes are yellow works-in-progress squares) and **Standard** (the iOS Files convention played straight). Every skin has a light and a dark mode, automatic by default.",
+    "keyCharacteristics": [
+      "One structure, three skins: skins change palette, type, density and one signature move, never layout, navigation or controls.",
+      "The margin column (44px) and its red rule run through list, toolbar, status line, banners, log view and editor gutter.",
+      "Red is reserved: red pen for unsaved, conflict and destructive; never decoration.",
+      "Real data, exact numbers: sizes, dates and permissions in tabular figures; a weight bar drawn in exact proportion to the heaviest file in the folder.",
+      "Phone first: 44px+ touch targets, bottom action bar, bottom sheets; desktop adds a places sidebar and a side-by-side file pane."
+    ],
+    "rules": [
+      {
+        "name": "The Reserved Red Rule",
+        "body": "Red means \"needs you\": unsaved, conflicting, or about to be destroyed. It never decorates, and the margin rule is the only red that is always on screen.",
+        "section": "colors"
+      },
+      {
+        "name": "The Whole-Region Ink Rule",
+        "body": "Bic ink fills the header band edge to edge; it is a region, not an accent sprinkled on grey.",
+        "section": "colors"
+      },
+      {
+        "name": "The Squares-Stay-in-the-Margin Rule",
+        "body": "The 22px squares appear only in the margin column (and across the whole pane while files are being dropped). Content never sits on graph paper.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono-Means-Data Rule",
+        "body": "Monospace appears only for code, paths and log lines, never as a \"technical\" costume for labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every size, date and count that can line up uses tabular numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Stays Flat Rule",
+        "body": "Nothing on the page itself casts a shadow; only sheets, dialogs, toasts and floating buttons do.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep every new working area on the margin column (44px) with text starting 14px right of the rule.",
+      "**Do** say why in place: read-only, too large, binary, permission denied, each with the next possible action.",
+      "**Do** use Red Pen only for unsaved, conflict and destructive states.",
+      "**Do** draw icons from the app's single 24px stroke set (1.75px stroke).",
+      "**Do** keep sizes and dates in Italian formats (\"10,8 kB\", \"26 ott 21:36\") with tabular figures.",
+      "**Do** design every addition in all three skins and both modes; skins change tokens, never structure."
+    ],
+    "donts": [
+      "**Don't** put squares behind content or turn the page into graph paper.",
+      "**Don't** use cream or warm paper for the ground; the notebook paper is cool white (#FCFDFE).",
+      "**Don't** use monospace for labels or headings.",
+      "**Don't** add shadows to anything that sits on the page.",
+      "**Don't** use emoji or Unicode glyphs as icons.",
+      "**Don't** give a skin its own layout, navigation or controls."
+    ]
+  }
+}

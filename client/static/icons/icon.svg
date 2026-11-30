@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Filebox app icon: a squared notebook page, red margin, red-pen tick, on Bic-blue. Authored by hand for this app. -->
+  <defs><clipPath id="pg"><rect x="128" y="96" width="264" height="328" rx="18"/></clipPath></defs>
+  <rect width="512" height="512" rx="112" fill="#1F45A8"/>
+  <g transform="">
+    <g transform="rotate(-4 256 260)">
+      <rect x="128" y="96" width="264" height="328" rx="18" fill="#FCFDFE"/>
+      <path d="M152 96v328 M176 96v328 M200 96v328 M224 96v328 M248 96v328 M272 96v328 M296 96v328 M320 96v328 M344 96v328 M368 96v328 M128 120h264 M128 144h264 M128 168h264 M128 192h264 M128 216h264 M128 240h264 M128 264h264 M128 288h264 M128 312h264 M128 336h264 M128 360h264 M128 384h264 M128 408h264" stroke="#D7E4EC" stroke-width="3" clip-path="url(#pg)"/>
+      <path d="M188 96v328" stroke="#E2483D" stroke-width="6"/>
+      <path d="M214 168h128M214 216h100M214 264h116" stroke="#1F45A8" stroke-width="13" stroke-linecap="round"/>
+      <path d="M224 330c15 8 25 20 31 35 18-41 45-74 86-98" stroke="#D3302A" stroke-width="17" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

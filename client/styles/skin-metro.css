@@ -1,0 +1,112 @@
+/* Metropolitana: Milan metro wayfinding. The path is a line with stations above
+   the red station band; folders take the colour of their root's line; open
+   changes are yellow works-in-progress squares that turn green when saved. */
+
+[data-skin="metro"] .hdr {
+  grid-template-areas: "crumbs crumbs crumbs" "back title actions";
+  padding: env(safe-area-inset-top, 0px) 0 0;
+  background: linear-gradient(to bottom, var(--bg) calc(env(safe-area-inset-top, 0px) + 62px), var(--hdr-bg) calc(env(safe-area-inset-top, 0px) + 62px));
+}
+[data-skin="metro"] .hdr[data-crumbs="none"] { background: var(--hdr-bg); }
+[data-skin="metro"] .hdr-back { padding-left: max(4px, env(safe-area-inset-left, 0px)); }
+[data-skin="metro"] .hdr-actions { padding-right: max(4px, env(safe-area-inset-right, 0px)); }
+[data-skin="metro"] .hdr-title { min-height: 54px; font-size: 20px; font-weight: 700; letter-spacing: 0.04em; }
+[data-skin="metro"] .hdr:not([data-kind="file"]) .hdr-title { text-transform: uppercase; }
+[data-skin="metro"] .hdr-save { border-radius: 3px; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 700; }
+
+[data-skin="metro"] { --line-color: var(--m1); }
+[data-skin="metro"] .crumbs { height: 62px; padding: 0 max(8px, env(safe-area-inset-right, 0px)) 0 max(8px, env(safe-area-inset-left, 0px)); color: var(--text-3); background: var(--bg); }
+[data-skin="metro"] [data-line="m2"] { --line-color: var(--m2); }
+[data-skin="metro"] [data-line="m3"] { --line-color: var(--m3); }
+[data-skin="metro"] [data-line="m4"] { --line-color: var(--m4); }
+[data-skin="metro"] [data-line="m5"] { --line-color: var(--m5); }
+[data-skin="metro"] .crumbs ol { position: relative; height: 100%; align-items: flex-start; width: max-content; }
+[data-skin="metro"] .crumbs ol::before {
+  content: ""; position: absolute; left: 32px; right: 32px; top: 18px; height: 6px; border-radius: 3px; background: var(--line-color);
+}
+[data-skin="metro"] .crumbs li { width: 64px; flex: none; position: relative; }
+[data-skin="metro"] .crumb {
+  width: 100%; height: 62px; display: flex; flex-direction: column; align-items: center; gap: 5px; padding-top: 12px;
+  font: 400 11px/1.2 var(--font-ui); color: var(--text-3);
+}
+[data-skin="metro"] .crumb::before {
+  content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box;
+  background: var(--bg); border: 4px solid var(--line-color); transition: transform 0.2s ease-out;
+}
+[data-skin="metro"] .crumb span { max-width: 60px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-skin="metro"] .crumb[aria-current="page"] { color: var(--text); font-weight: 700; }
+[data-skin="metro"] .crumb[aria-current="page"]::before { width: 24px; height: 24px; margin-top: -3px; border: 5px solid var(--text); }
+[data-skin="metro"] .crumbs.arrive .crumb[aria-current="page"]::before { animation: m-arrive 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes m-arrive { from { transform: translateX(-26px) scale(0.75); } }
+@media (hover: hover) { [data-skin="metro"] .crumb:hover { color: var(--text); } }
+
+[data-skin="metro"] .tb { border-bottom: 0; padding: 8px 4px 8px 12px; }
+[data-skin="metro"] .tb-filter { height: 38px; background: var(--surface-2); border-radius: var(--radius); }
+[data-skin="metro"] .tb-filter .i { width: 38px; height: 18px; }
+[data-skin="metro"] .tb-sort { color: var(--text); font-weight: 700; }
+
+[data-skin="metro"] .row-m .ic { display: none; }
+[data-skin="metro"] .row-m .dot { display: block; width: 13px; height: 13px; border-radius: 50%; border: 2.5px solid var(--text); }
+[data-skin="metro"] .row[data-type="dir"] .dot { background: var(--line-color); border-color: var(--line-color); }
+[data-skin="metro"] .row[data-link] .dot { border-style: dashed; }
+[data-skin="metro"] .row[data-type="broken"] .dot { border-color: var(--danger); }
+[data-skin="metro"] .row[data-type="other"] .dot { border-radius: 2px; }
+[data-skin="metro"] .row-c { padding-left: 2px; }
+[data-skin="metro"] .row::after { left: var(--m-w); }
+[data-skin="metro"] .row-size { display: block; }
+[data-skin="metro"] .m-size { display: none; }
+[data-skin="metro"] .pen { display: block; position: absolute; width: 9px; height: 9px; right: 8px; top: 15px; background: var(--dirty); }
+[data-skin="metro"] .row-m .badge { right: 7px; bottom: 13px; }
+[data-skin="metro"] .app.selecting .row-m .dot { display: none; }
+[data-skin="metro"] .app.selecting .row-m .check {
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid var(--text); color: var(--on-accent);
+}
+[data-skin="metro"] .app.selecting .row-m .check .i { width: 14px; height: 14px; stroke-width: 3; opacity: 0; }
+[data-skin="metro"] .row[aria-selected="true"] .check { background: var(--text); }
+[data-skin="metro"] .row[aria-selected="true"] .check .i { opacity: 1; }
+[data-skin="metro"] .row[aria-selected="true"] { background: var(--accent-soft); }
+
+[data-skin="metro"] .ab-btn { color: var(--text); font-weight: 700; }
+[data-skin="metro"] .clip-bar { background: var(--accent-soft); }
+
+[data-skin="metro"] .cm-editor .cm-gutters { min-width: var(--m-w); background: var(--gutter-bg); border-right: 0; color: var(--gutter-fg); }
+[data-skin="metro"] .cm-editor .cm-lineNumbers .cm-gutterElement.changed { color: var(--text); font-weight: 700; }
+[data-skin="metro"] .cm-changes { width: 13px; }
+[data-skin="metro"] .cm-pen svg { display: none; }
+/* Works in progress: the same yellow square as in the list and the status line. */
+[data-skin="metro"] .cm-pen::before { content: ""; position: absolute; left: 3px; top: calc(50% - 4.5px); width: 9px; height: 9px; background: var(--dirty); }
+[data-skin="metro"] .saved-anim .cm-pen::before { animation: m-wip-done 0.9s ease-out forwards; }
+@keyframes m-wip-done { 25% { background: var(--m2); } 100% { background: var(--m2); opacity: 0; } }
+[data-skin="metro"] .fv-status .changes { color: var(--text); }
+[data-skin="metro"] .fv-status .changes::before { content: ""; width: 10px; height: 10px; background: var(--dirty); }
+[data-skin="metro"] .fv-status .changes .i { display: none; }
+[data-skin="metro"] .fv-status .saved { color: var(--success); }
+
+/* Server page: the tabs are the stations of a line above the band. */
+[data-skin="metro"] .tabs {
+  height: 62px; align-items: flex-start; background: var(--bg);
+  padding: 0 max(8px, env(safe-area-inset-right, 0px)) 0 max(8px, env(safe-area-inset-left, 0px));
+}
+[data-skin="metro"] .tab {
+  flex: 1 0 60px; height: 62px; min-height: 0; padding: 12px 2px 0;
+  flex-direction: column; justify-content: flex-start; gap: 5px;
+  font: 400 11px/1.2 var(--font-ui); color: var(--text-3);
+}
+[data-skin="metro"] .tab::after { content: ""; position: absolute; top: 18px; left: 0; right: 0; height: 6px; background: var(--m1); }
+[data-skin="metro"] .tab:first-child::after { left: 50%; border-radius: 3px 0 0 3px; }
+[data-skin="metro"] .tab:last-child::after { right: 50%; border-radius: 0 3px 3px 0; }
+[data-skin="metro"] .tab::before {
+  content: ""; position: relative; z-index: 1; flex: none; width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box;
+  background: var(--bg); border: 4px solid var(--m1);
+}
+[data-skin="metro"] .tab span { position: relative; z-index: 1; }
+[data-skin="metro"] .tab[aria-selected="true"] { color: var(--text); font-weight: 700; }
+[data-skin="metro"] .tab[aria-selected="true"]::before { width: 24px; height: 24px; margin-top: -3px; border: 5px solid var(--text); }
+@media (hover: hover) { [data-skin="metro"] .tab:hover { color: var(--text); } }
+@media (min-width: 700px) { [data-skin="metro"] .tab { flex: none; width: 92px; } }
+/* Services and containers are stations: running ones filled, a stopped one hollow, trouble in red. */
+[data-skin="metro"] .srv-row[data-kind] .dot { background: var(--text); border-color: var(--text); }
+[data-skin="metro"] .srv-row[data-state="stopped"] .dot { background: var(--bg); border-color: var(--text-3); }
+[data-skin="metro"] .srv-row:is([data-state="failed"], [data-state="sick"]) .dot { background: var(--danger); border-color: var(--danger); }
+[data-skin="metro"] .srv-row .pen { display: none; }
+[data-skin="metro"] :is(.tc-ic, .srv-status .srv-dot) { color: var(--text); }

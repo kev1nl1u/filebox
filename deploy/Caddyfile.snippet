@@ -1,0 +1,37 @@
+
+# Filebox (web/filebox): the server's files from the phone, as user ubuntu.
+# Same Google login as deemix and musica. Manifest and icons stay public so the
+# PWA can be installed before logging in; everything else needs the login.
+files.lkev.in {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Robots-Tag "noindex, nofollow"
+	}
+	@public path /manifest.webmanifest /icons/*
+	handle @public {
+		request_header -X-Auth-Request-Email
+		request_header -X-Auth-Request-User
+		reverse_proxy unix//run/filebox.sock
+	}
+	handle {
+		route {
+			# A client could send these itself: drop them before forward_auth sets the real ones.
+			request_header -X-Auth-Request-Email
+			request_header -X-Auth-Request-User
+			forward_auth 127.0.0.1:4180 {
+				uri /oauth2/auth
+				copy_headers X-Auth-Request-Email X-Auth-Request-User
+				@error status 401
+				handle_response @error {
+					redir * https://auth.lkev.in/oauth2/start?rd={scheme}://{host}{uri}
+				}
+			}
+			# Downloads and uploads stream as-is (byte ranges for video seeking).
+			@compressible not path /api/raw /api/archive /api/upload/*
+			encode @compressible zstd gzip
+			reverse_proxy unix//run/filebox.sock {
+				flush_interval -1
+			}
+		}
+	}
+}
